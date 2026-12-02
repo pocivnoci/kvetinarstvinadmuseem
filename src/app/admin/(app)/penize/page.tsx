@@ -34,6 +34,10 @@ function Penize() {
   const param = useSearchParams().get("den");
   const den = param && /^\d{4}-\d{2}-\d{2}$/.test(param) && param <= today ? param : undefined;
   const [ym, setYm] = useState(() => ymOf(den ?? today));
+  // „upravit" u zapsaného dne: načte ho do formuláře nahoře. Počítadlo v klíči,
+  // ať druhé kliknutí na tentýž den formulář znovu nastaví, i když se v něm mezitím
+  // přepnulo datum.
+  const [edit, setEdit] = useState<{ date: string; n: number } | null>(null);
 
   if (!ready) return <Loading />;
 
@@ -42,6 +46,13 @@ function Penize() {
   const overdue = overdueInvoices(doc.invoices, today);
   const rows = s.days.filter((d) => d.takings).reverse();
   const isCurrentMonth = ym === ymOf(today);
+
+  function editDay(date: string) {
+    setEdit((e) => ({ date, n: (e?.n ?? 0) + 1 }));
+    requestAnimationFrame(() =>
+      document.getElementById("zapsat-trzbu")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  }
 
   function removeDay(date: string) {
     if (!window.confirm(`Smazat zapsanou tržbu za ${formatDate(date)}?`)) return;
@@ -140,12 +151,16 @@ function Penize() {
         </div>
       </Card>
 
-      <Card title="Zapsat tržbu">
-        <TakingsForm
-          key={den ?? ""}
-          defaultDate={den && ymOf(den) === ym ? den : isCurrentMonth ? today : `${ym}-01`}
-        />
-      </Card>
+      <div id="zapsat-trzbu" style={{ scrollMarginTop: "5rem" }}>
+        <Card title={edit ? "Upravit tržbu" : "Zapsat tržbu"}>
+          <TakingsForm
+            key={edit ? `${edit.date}-${edit.n}` : den ?? ""}
+            defaultDate={
+              edit ? edit.date : den && ymOf(den) === ym ? den : isCurrentMonth ? today : `${ym}-01`
+            }
+          />
+        </Card>
+      </div>
 
       <div className="grid-2">
         <Card
@@ -240,7 +255,8 @@ function Penize() {
                     <td className="num">{formatCzk(d.takings!.nesnezeno ?? 0)}</td>
                     <td className="num"><strong>{formatCzk(d.total)}</strong></td>
                     <td className="small muted">{d.takings!.note}</td>
-                    <td>
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      <button className="btn btn-ghost btn-sm" onClick={() => editDay(d.date)}>upravit</button>{" "}
                       <button className="btn btn-danger btn-sm" onClick={() => removeDay(d.date)}>smazat</button>
                     </td>
                   </tr>
