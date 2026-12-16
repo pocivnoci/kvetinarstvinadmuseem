@@ -1,6 +1,7 @@
 import { Domu } from "@/components/Domu";
 import { StructuredData } from "@/components/StructuredData";
-import { defaultLocale, isLocale } from "@/lib/i18n";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/lib/i18n";
 import { nactiSlovnik, posledniZmena } from "@/lib/obsah/verejny";
 
 /**
@@ -12,8 +13,13 @@ import { nactiSlovnik, posledniZmena } from "@/lib/obsah/verejny";
 export const revalidate = 600;
 
 export default async function HomePage({ params }: { params: { locale: string } }) {
-  const t = await nactiSlovnik(params.locale);
-  const locale = isLocale(params.locale) ? params.locale : defaultLocale;
+  // Adresa s tečkou (/cokoli.html) dojde až sem, middleware ji bere jako
+  // soubor. Bez kontroly by ukázala domovskou stránku místo chyby 404.
+  // Ne přes dynamicParams = false: Next 14 pak po zveřejnění z adminu
+  // (revalidateTag) vrací 404 i na skutečné stránce.
+  const { locale } = params;
+  if (!isLocale(locale)) notFound();
+  const t = await nactiSlovnik(locale);
 
   return (
     <main>

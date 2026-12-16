@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Odkazy } from "@/components/Odkazy";
 import { ODKAZY_PAGE } from "@/data/odkazy";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, isLocale } from "@/lib/i18n";
 import { nactiSlovnik } from "@/lib/obsah/verejny";
 import { parseSrc } from "@/lib/odkazy-utm";
 import { SITE } from "@/lib/site";
@@ -58,10 +59,13 @@ export const metadata: Metadata = {
 };
 
 export default async function OdkazyPage({
+  params,
   searchParams,
 }: {
+  params: { locale: string };
   searchParams: { src?: string | string[] };
 }) {
+  if (!isLocale(params.locale)) notFound();
   // Stránka z QR kódu se musí otevřít vždycky. Když databáze neodpoví, platí
   // otevírací doba z kódu.
   const t = await nactiSlovnik("cs").catch(() => getDictionary("cs"));
