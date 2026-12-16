@@ -169,6 +169,9 @@ větvím, tahle část na nich nezávisí.
 - **`/llms.txt`** (`src/app/llms.txt/route.ts`) popisuje krámek pro ChatGPT,
   Perplexity a spol., taky z aktuálních textů.
 - **`sitemap.xml`** uvádí datum poslední změny v adminu.
+- **Google Search Console:** vlastnictví `https://www.kvetinynadmuseem.cz/`
+  drží soubor `public/google7b2d095cc5031361.html`. Nemazat, jinak ověření
+  časem propadne.
 
 ### Aplikace v mobilu
 
