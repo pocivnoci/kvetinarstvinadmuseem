@@ -173,6 +173,23 @@ export const en: Dictionary = {
     ],
   },
 
+  VAZANE: {
+    eyebrow: "Hand-tied bouquets · Prague — Vinohrady",
+    title: "Hand-tied bouquets from our shop in Vinohrady",
+    body: "Every bouquet is tied by hand in our shop on Vinohradská, a step above the National Museum. We pick the flowers from wholesalers every day, so each bouquet follows what is fresh right now. Take a ready one with you straight away, or we'll tie one to suit the occasion, colours and budget. Small bouquets start at 200 CZK, custom ones at 590 CZK. We deliver across Prague, and ready bouquets are also on Wolt.",
+    images: [
+      { src: "/images/gallery/g-10.jpg", alt: "Bouquet of pink roses, carnations, hypericum berries and bunny tails in hot pink paper" },
+      { src: "/images/gallery/g-12.jpg", alt: "Bouquet of peach roses and purple button chrysanthemums in white paper, a yellow one behind" },
+      { src: "/images/gallery/g-14.jpg", alt: "Woman holding a big bouquet of blue hydrangeas in pink paper against floral wallpaper" },
+      { src: "/images/gallery/g-15.jpg", alt: "Bouquet of red roses, alstroemeria and gypsophila with pink wheat in dusty pink paper" },
+    ],
+    points: [
+      { title: "How to choose one", body: "Drop by the shop, or call us, write on WhatsApp or send an e-mail. Tell us who it's for, which colours they like and how much you want to spend. A custom one usually takes us about thirty minutes." },
+      { title: "What goes in and how we wrap it", body: "Fresh flowers depending on what came in that day, often with greenery, dried grasses or wheat ears. Last, you choose the paper and ribbon that suit it." },
+      { title: "Making it last at home", body: "Recut the stems at an angle and put the bouquet in a clean vase with fresh water. Change the water regularly and trim the stems a little each time. Keep it away from radiators and the fruit bowl." },
+    ],
+  },
+
   DEKORACE: {
     eyebrow: "Gifts & décor",
     title: "Wreaths, candle rings and dried arrangements",
@@ -245,14 +262,21 @@ export const en: Dictionary = {
   },
 
   REVIEWS: {
-    eyebrow: "Reviews",
-    title: "What customers say",
-    body: "A few words from people who've shopped with us. Thank you for every bouquet and every kind word.",
+    eyebrow: "Reviews from Google",
+    title: "What customers write about us",
+    body: "Genuine reviews from Google, quoted as their authors wrote them; the ones written in Czech we have translated. In December 2026 we have a rating of 5.0 from 66 reviews there. Thank you for every kind word.",
     googleUrl:
       "https://www.google.com/maps/search/?api=1&query=Kv%C4%9Btiny%20nad%20museem%20Vinohradsk%C3%A1%206%20Praha",
     googleLabel: "Reviews on Google",
-    // Real reviews go here once available: { author, rating (1–5), text, date }.
-    items: [],
+    // Verbatim from Google, the Czech ones translated. See cs.ts.
+    items: [
+      { author: "Veronika H.", rating: 5, text: "I literally went to like 20 different flower shops looking for a decent Advent wreath and was about to give up until I found Kvetiny nad Museem. Nothing else even comes close. I was bothering the lady there late last night with tons of questions, and she was honestly the nicest, most patient person ever. You can tell she actually loves what she does and has an insane eye for detail and style—the wreath I got looks so good, the color combo is spot on. Huge selection, super fair prices, and genuinely the best service I've had in a long time. Definitely coming back! Thank you 🙏♥️", date: "December 2026" },
+      { author: "Filip S.", rating: 5, text: "Great shop, I was getting flowers for my partner, the owner of the shop herself served me, helped me pick the flowers and we had a good time doing it too. The flowers last long and don't wilt. The price is absolutely great. I recommend it", date: "autumn 2026" },
+      { author: "Veronika Š.", rating: 5, text: "This new place on Vinohradská is awesome. The florist is very nice and helpful, prices very reasonable. She made a beautiful bouquet, exactly as I'd imagined it. I'll be happy to keep coming back! ❤️", date: "summer 2026" },
+      { author: "Lucie Š.", rating: 5, text: "The young lady tied lovely little bouquets for a great price. I appreciate the kind, personal approach. She also has lovely papers and ribbons to choose from, which go nicely with the bouquets!", date: "autumn 2026" },
+      { author: "Vanesa N.", rating: 5, text: "A flower shop where I find a bit of everything. A very cheerful space with a pleasant young florist. I'm glad I came across it on my way to the tram. Since I'm leaving on holiday, I got myself a dried box that caught my eye in the window straight away.", date: "summer 2026" },
+      { author: "Marketa K.", rating: 5, text: "Beautiful arrangements and houseplants too. Good prices and the hand-tied bouquets last a long time, even the florist lady is nice, I can only recommend the place!", date: "November 2026" },
+    ],
   },
 
   VISIT: {

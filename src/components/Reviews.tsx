@@ -57,6 +57,7 @@ export function Reviews({ t }: { t: Dictionary }) {
   const { REVIEWS, UI } = t;
   return (
     <section
+      id="recenze"
       aria-label={REVIEWS.title}
       style={{
         paddingTop: "var(--space-6)",
@@ -113,7 +114,7 @@ export function Reviews({ t }: { t: Dictionary }) {
         {/* Cards */}
         <div
           className="grid gap-6 md:gap-8"
-          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 330px), 1fr))" }}
         >
           {REVIEWS.items.map((r, i) => (
             <figure
@@ -152,9 +153,9 @@ export function Reviews({ t }: { t: Dictionary }) {
                   flexGrow: 1,
                 }}
               >
-                {"„"}
+                {t.locale === "en" ? "“" : "„"}
                 {r.text}
-                {"“"}
+                {t.locale === "en" ? "”" : "“"}
               </blockquote>
 
               <figcaption

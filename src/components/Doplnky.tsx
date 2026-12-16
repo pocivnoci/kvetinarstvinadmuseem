@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Dictionary } from "@/lib/i18n";
 
-type DoplnkyGroup = Dictionary["DEKORACE"] | Dictionary["ROSTLINY"];
+type DoplnkyGroup = Dictionary["DEKORACE"] | Dictionary["ROSTLINY"] | Dictionary["VAZANE"];
 
 export function Doplnky({ t }: { t: Dictionary }) {
   const { DEKORACE, ROSTLINY, UI } = t;
@@ -26,7 +26,8 @@ export function Doplnky({ t }: { t: Dictionary }) {
   );
 }
 
-function DoplnkyGroupBlock({
+/** Nadpis, text a mřížka fotek. Používá ho i část Vázané kytice. */
+export function DoplnkyGroupBlock({
   group,
   tint,
 }: {

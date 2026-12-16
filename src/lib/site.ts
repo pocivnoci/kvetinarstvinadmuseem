@@ -18,7 +18,8 @@ export const SITE = {
 
   whatsappNumber: "420770401834",
 
-  geo: { latitude: 50.0786, longitude: 14.4324 },
+  // Podle profilu krámku v Mapách Google.
+  geo: { latitude: 50.07895, longitude: 14.43315 },
 
   // Dotaz pro Google Maps (keyless embed + navigace) — bez API klíče a billingu.
   mapsQuery: "Květiny nad museem, Vinohradská 6, 120 00 Praha 2",

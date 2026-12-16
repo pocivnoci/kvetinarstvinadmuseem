@@ -68,8 +68,8 @@ export async function generateMetadata({
     other: {
       "geo.region": "CZ-10",
       "geo.placename": isCs ? "Praha — Vinohrady" : "Prague — Vinohrady",
-      "geo.position": "50.0786;14.4324",
-      ICBM: "50.0786, 14.4324",
+      "geo.position": `${SITE.geo.latitude};${SITE.geo.longitude}`,
+      ICBM: `${SITE.geo.latitude}, ${SITE.geo.longitude}`,
     },
   };
 }

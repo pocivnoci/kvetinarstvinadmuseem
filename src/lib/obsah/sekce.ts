@@ -157,6 +157,20 @@ export const SEKCE: Sekce[] = [
     ],
   },
   {
+    id: "vazane-kytice",
+    nazev: "Vázané kytice",
+    popis: "Fotky hotových kytic, krátký text a tři rady pod nimi.",
+    kotva: "vazane-kytice",
+    pole: [
+      { typ: "fotky", klic: "VAZANE.images", popis: "Fotky kytic", min: 1, max: 24, pomer: "4 / 5", napoveda: "Na počítači jsou čtyři v řadě, na mobilu dvě. Nejlíp vypadají po čtyřech.", popisObrazku: true },
+      ...hlava("VAZANE"),
+      ...[0, 1, 2].flatMap((i) => {
+        const skupina = `${i + 1}. rada`;
+        return [text(`VAZANE.points.${i}.title`, "Nadpis", 50, { skupina }), text(`VAZANE.points.${i}.body`, "Text", 260, { radky: "vic", skupina })];
+      }),
+    ],
+  },
+  {
     id: "dekorace",
     nazev: "Dárky a dekorace",
     popis: "Věnce, svícny a sušené vazby.",
@@ -209,6 +223,13 @@ export const SEKCE: Sekce[] = [
       text("ABOUT.pullQuote", "Citát", 250, { radky: "vic", napoveda: "Uvozovky doplní web sám." }),
       text("ABOUT.pullQuoteBy", "Podpis pod citátem", 60),
     ],
+  },
+  {
+    id: "recenze",
+    nazev: "Recenze",
+    popis: "Nadpis a text nad recenzemi. Samotné recenze jsou opsané z Googlu a tady se neupravují.",
+    kotva: "recenze",
+    pole: hlava("REVIEWS"),
   },
   {
     id: "dotazy",

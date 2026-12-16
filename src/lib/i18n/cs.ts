@@ -180,6 +180,23 @@ export const cs = {
     ] as Fotka[],
   },
 
+  VAZANE: {
+    eyebrow: "Vázané kytice · Praha — Vinohrady",
+    title: "Vázané kytice z krámku na Vinohradech",
+    body: "Každou kytici vážeme ručně u nás v krámku na Vinohradské, krok nad Národním muzeem. Květiny vybíráme denně u velkoobchodů, takže se kytice řídí tím, co je zrovna čerstvé. Hotovou si můžete odnést hned, nebo vám uvážeme kytici na míru podle příležitosti, barev a rozpočtu. Malé kytice začínají na 200 Kč, kytice na míru na 590 Kč. Po Praze ji doručíme a hotové kytice najdete i na Woltu.",
+    images: [
+      { src: "/images/gallery/g-10.jpg", alt: "Kytice růžových růží, karafiátů, třezalky a zaječích ocásků v sytě růžovém papíru" },
+      { src: "/images/gallery/g-12.jpg", alt: "Kytice broskvových růží a fialových chryzantém v bílém papíru, za ní žlutá kytice" },
+      { src: "/images/gallery/g-14.jpg", alt: "Žena drží velkou kytici modrých hortenzií v růžovém papíru před květovanou tapetou" },
+      { src: "/images/gallery/g-15.jpg", alt: "Kytice rudých růží, alstroemerií a gypsophily s růžovými klasy ve starorůžovém papíru" },
+    ] as Fotka[],
+    points: [
+      { title: "Jak si kytici vybrat", body: "Stavte se v krámku, nebo nám zavolejte či napište na WhatsApp nebo e-mail. Řekněte, pro koho kytice je, jaké barvy má rád a kolik chcete utratit. Na míru ji obvykle uvážeme zhruba do půl hodiny." },
+      { title: "Co v ní bude a jak ji zabalíme", body: "Čerstvé květy podle toho, co ten den přivezeme, často doplněné zelení, sušenými trávami nebo klasy. Nakonec si vyberete papír a mašli, které ke kytici sednou." },
+      { title: "Aby doma vydržela", body: "Stonky šikmo seřízněte a dejte kytici do čisté vázy s čerstvou vodou. Vodu pravidelně měňte a stonky při tom zase trochu zkraťte. Nestavte ji k topení ani k misce s ovocem." },
+    ],
+  },
+
   DEKORACE: {
     eyebrow: "Dárky a dekorace",
     title: "Věnce, svícny a sušené vazby",
@@ -252,16 +269,22 @@ export const cs = {
   },
 
   REVIEWS: {
-    eyebrow: "Recenze",
-    title: "Co říkají zákazníci",
-    body: "Pár ohlasů od lidí, kteří u nás nakoupili. Děkujeme za každou kytici i milá slova.",
+    eyebrow: "Recenze z Googlu",
+    title: "Co o nás píšou zákazníci",
+    body: "Skutečné recenze z Googlu, citované tak, jak je zákazníci napsali. V prosinci 2026 tam máme hodnocení 5,0 z 66 recenzí. Děkujeme za každé milé slovo.",
     googleUrl:
       "https://www.google.com/maps/search/?api=1&query=Kv%C4%9Btiny%20nad%20museem%20Vinohradsk%C3%A1%206%20Praha",
     googleLabel: "Recenze na Googlu",
-    // Reálné recenze sem doplň, až je budeš mít: { author, rating (1–5), text, date }.
-    // Sekce Reviews je zatím skrytá v page.tsx — žádné smyšlené recenze nepublikujeme
-    // (ani do zdroje stránky).
-    items: [] as { author: string; rating: number; text: string; date: string }[],
+    // Opsané doslova z Googlu 16. 12. 2026, jen s iniciálou příjmení. Nic neupravovat
+    // a nepřidávat recenze od rodiny.
+    items: [
+      { author: "Filip S.", rating: 5, text: "Skvělý obchod, dával jsem kytku partnerce, obsloužila mě přímo majitelka obchodu, pomohla mi vybrat kytky a ještě jsme se u toho dobře pobavili. Kytky drží dlouho a nevadnou. Cena naprosto skvělá. Doporučuji", date: "podzim 2026" },
+      { author: "Veronika Š.", rating: 5, text: "Tahle novinka na Vinohradské je pecka. Paní květinářka moc milá a ochotná, ceny velmi příznivé. Kytici vytvořila krásnou, přesně podle představ. Budu se ráda vracet! ❤️", date: "léto 2026" },
+      { author: "Lucie Š.", rating: 5, text: "Slečna uvázala krásné kytičky za super cenu. Cením milý, osobní přístup. Má na výběr taky krásné papíry a mašle, které kytice hezky doplní!", date: "podzim 2026" },
+      { author: "Vanesa N.", rating: 5, text: "Květinářství kde najdu od všeho kousek. Velmi veselý prostor s příjemnou slečnou floristikou. Jsem ráda, že jsem na to narazila cestou na tramvaj. Jelikož odjíždím na dovolenou, pořídila jsem si sušený box, který mě ihned z výlohy praštil do očí.", date: "léto 2026" },
+      { author: "Marketa K.", rating: 5, text: "Nadherne vazby i pokojove kvetiny. Ceny dobre a vydrz vazane kytice dlouha, dokonce i pani kvetinarka mila, podnik mohu jen doporucit!", date: "listopad 2026" },
+      { author: "Aneta L.", rating: 5, text: "Skvělý výběr, obsluha velmi milá a ochotná. Ráda se sem budu vracet. Vřele doporučuji návštěvu tohoto krásného obchůdku s profesionální obsluhou ♥️", date: "léto 2026" },
+    ] as { author: string; rating: number; text: string; date: string }[],
   },
 
   VISIT: {
