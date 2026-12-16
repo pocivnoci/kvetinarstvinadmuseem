@@ -5,7 +5,7 @@
  * z kódu.
  */
 function fotkyZAdminu() {
-  const adresa = process.env.SUPABASE_URL;
+  const adresa = process.env.SUPABASE_URL?.trim();
   if (!adresa) return [];
   if (!URL.canParse(adresa)) throw new Error("SUPABASE_URL má být celá adresa projektu včetně https://.");
   const { protocol, hostname, port } = new URL(adresa);

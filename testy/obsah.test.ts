@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { config } from "@/lib/admin/db";
 import { HODINY, hodinyKratce, hodinyRadky, hodinyRadkyCele, hodinyVeta, isShopOpen, type Hodiny } from "@/lib/hours";
 import { getDictionary } from "@/lib/i18n";
 import { POLE, SEKCE, nazvySekci, type PoleFotek, type PoleTextu } from "@/lib/obsah/sekce";
@@ -283,4 +284,20 @@ describe("zápis otevírací doby", () => {
 
 it("galerie se bez úprav načte do formuláře i s popisky v obou jazycích", () => {
   expect(fotkyPole({}, galerie)[0]).toMatchObject({ src: "/images/gallery/g-1.jpg", caption: { cs: "Bohatá vazba", en: "Lush arrangement" } });
+});
+
+describe("připojení k databázi", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("prázdné řádky a lomítko za adresou nevadí", () => {
+    vi.stubEnv("SUPABASE_URL", " https://x.supabase.co/\n\n");
+    vi.stubEnv("SUPABASE_SECRET_KEY", "klic\n");
+    expect(config()).toEqual({ url: "https://x.supabase.co", key: "klic" });
+  });
+
+  it("prázdná hodnota znamená, že databáze není nastavená", () => {
+    vi.stubEnv("SUPABASE_URL", "\n");
+    vi.stubEnv("SUPABASE_SECRET_KEY", "klic");
+    expect(config()).toBeNull();
+  });
 });

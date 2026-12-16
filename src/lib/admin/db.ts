@@ -14,8 +14,10 @@ const KEY_ENV = "SUPABASE_SECRET_KEY";
 
 /** Adresa projektu a tajný klíč — sdílí je i redakce webu (src/lib/obsah/db.ts). */
 export function config(): { url: string; key: string } | null {
-  const url = process.env[URL_ENV]?.replace(/\/$/, "");
-  const key = process.env[KEY_ENV];
+  // Hodnota vložená do Vercelu si umí přinést prázdný řádek na konci. Dotazům
+  // nevadí, ale adresa nahrané fotky by s ním byla neplatná.
+  const url = process.env[URL_ENV]?.trim().replace(/\/+$/, "");
+  const key = process.env[KEY_ENV]?.trim();
   return url && key ? { url, key } : null;
 }
 
