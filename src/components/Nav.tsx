@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { altLocalePath, type Dictionary, type Locale } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { altLocalePath } from "@/lib/i18n/cesty";
 
 export function Nav({ t, locale }: { t: Dictionary; locale: Locale }) {
   const { NAV_LINKS, SHOP, UI } = t;

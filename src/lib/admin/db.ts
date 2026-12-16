@@ -12,7 +12,8 @@
 const URL_ENV = "SUPABASE_URL";
 const KEY_ENV = "SUPABASE_SECRET_KEY";
 
-function config(): { url: string; key: string } | null {
+/** Adresa projektu a tajný klíč — sdílí je i redakce webu (src/lib/obsah/db.ts). */
+export function config(): { url: string; key: string } | null {
   const url = process.env[URL_ENV]?.replace(/\/$/, "");
   const key = process.env[KEY_ENV];
   return url && key ? { url, key } : null;

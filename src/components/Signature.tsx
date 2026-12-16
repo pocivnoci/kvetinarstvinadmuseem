@@ -9,6 +9,7 @@ export function Signature({ t }: { t: Dictionary }) {
   const { SIGNATURE, UI } = t;
   return (
     <section
+      id="nabidka"
       style={{
         paddingTop: "var(--space-6)",
         paddingBottom: "var(--space-6)",
@@ -42,7 +43,7 @@ export function Signature({ t }: { t: Dictionary }) {
         >
           {SIGNATURE.cards.map((card, i) => (
             <SignatureCard
-              key={card.title}
+              key={i}
               card={card}
               index={i}
               total={SIGNATURE.cards.length}

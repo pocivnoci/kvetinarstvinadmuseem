@@ -7,6 +7,7 @@ dvojjazyčně česky a anglicky, styly přes CSS proměnné v `src/app/globals.c
 npm run dev     # vývoj
 npm run build   # produkční build
 npm run qr      # QR kódy pro /odkazy do public/qr/
+npm test        # testy redakce webu a otevírací doby
 ```
 
 ## Stránka /odkazy
@@ -23,8 +24,8 @@ Vše je v jediném souboru **`src/data/odkazy.ts`**, do komponenty se nesahá:
 2. **Vypnout odkaz** — přepiš `enabled: true` na `enabled: false`; řádek zůstane v souboru, jen se nezobrazí.
 3. **Přeskládat pořadí** — změň číslo v `order` (řadí se vzestupně odshora dolů).
 
-Texty kolem odkazů (název, věta pod logem, otevírací doba, adresa, patička)
-jsou ve stejném souboru v `ODKAZY_PAGE`.
+Texty kolem odkazů (název, věta pod logem, adresa, patička) jsou ve stejném
+souboru v `ODKAZY_PAGE`. Otevírací doba se bere z adminu (Web → Otevírací doba).
 
 ### Měření
 
@@ -77,6 +78,7 @@ záložkami, na počítači boční navigaci.
 | **Zákazníci** | Zakládají se sami z objednávek. Poznámky (oblíbené květiny, alergie), jméno pro svátek a narozeniny — admin pak připomene 14 dní předem. Historie objednávek, tlačítka Zavolat / WhatsApp. |
 | **Kalkulačka kytice** | Materiál v nákupu × marže + práce + obal, DPH, zaokrouhlení. Nákupní ceny se zadávají bez DPH tak, jak jsou na faktuře z velkoobchodu — krám není plátce, takže kalkulačka DPH (výchozí 21 %) připočte sama a nemusí se dopočítávat z hlavy; zaškrtávátko nad tabulkou to pro jednu kytici vypne. Jedním klikem založí objednávku s vypočtenou cenou. |
 | **Svátky a sezóna** | Český kalendář jmen s hledáním, klíčové květinové dny roku (pohyblivé svátky se počítají — Velikonoce, Den matek, advent…), s tipy co objednat a kolik dní předem. |
+| **Web: texty a fotky** | Texty, fotky a otevírací doba na veřejném webu, česky i anglicky. Náhled před zveřejněním, návrat ke starší podobě. Podrobně níž v [Redakce webu](#redakce-webu). |
 | **Nastavení** | Výchozí marže, DPH na prodej a DPH v nákupu, paušály; export a import zálohy (JSON); ukázková data; smazání. |
 
 Sklad admin schválně nemá. U krámu, kde se zboží otočí za pár dní,
@@ -105,6 +107,68 @@ prostor pro vyšší výplatu nebo rezervu.
 
 Výplata sobě **není výdaj**: zisk se jí nemění. Tabulka po měsících
 ukazuje zisk, kolik z něj šlo majitelce a kolik zůstalo v krámu.
+
+### Redakce webu
+
+`/admin/web` — floristka si sama mění, co je na hlavní stránce.
+
+```
+vybrat část webu → změnit texty nebo fotky → Náhled → Zveřejnit
+```
+
+- **Nic nejde na web samo.** Změny ze všech částí se sbírají dole v liště
+  a na web jdou najednou tlačítkem **Zveřejnit**, do pár vteřin. Rozepsané
+  změny drží prohlížeč, takže přežijí i zavření stránky, ale jen na tom
+  zařízení, kde vznikly.
+- **Náhled** je opravdová stránka s rozepsanými změnami, ne obrázek.
+- **Fotky** se vybírají z telefonu, klidně víc najednou. Prohlížeč je zmenší
+  na 2000 px a převede na JPG, čímž z nich zmizí i poloha z GPS. U každé
+  jde změnit popisek, pořadí a místo, které má zůstat vidět po oříznutí.
+- **Angličtina:** při zveřejnění se změněné texty přeloží (Gemini, stejný
+  `GEMINI_API_KEY` a model jako faktury). Překlad jde přepsat po zaškrtnutí
+  „Ukázat i angličtinu“. Bez klíče nebo při výpadku se dá zveřejnit jen
+  čeština; admin si pamatuje, kterým textům angličtina neodpovídá.
+- **Otevírací doba** je jedna tabulka po dnech. Skládá se z ní kontakt,
+  proužek pod úvodem, `/odkazy`, `/llms.txt`, data pro Google, zpráva „kytice
+  je hotová“ i tečka „právě otevřeno“. Mapy Google (Profil firmy) se mění zvlášť.
+- **Starší verze:** každé zveřejnění je nová verze a žádná se nemaže.
+  Načtená starší verze jde na web zase až tlačítkem Zveřejnit.
+- **Dva lidé najednou:** když mezitím zveřejnil někdo jiný, nic se nepřepíše.
+  Rozepsané změny se spojí s jeho podobou (fotky po jedné, otevírací doba po
+  dnech) a zveřejní se znovu. Když oba změnili tentýž text, platí ten
+  rozepsaný a admin napíše, kde to je.
+
+**Co v adminu změnit nejde:** telefon, e-mail a adresa (`src/lib/site.ts`),
+název v úvodu, menu, drobné popisky tlačítek a odkazy na `/odkazy`.
+
+**Jak to funguje.** Výchozí texty a fotky zůstávají v kódu
+(`src/lib/i18n/cs.ts`, `en.ts`). Tabulka `web_obsah` drží jen to, co se od
+nich liší, pod klíčem, který je cestou ve slovníku (`ABOUT.title`). Text
+upravený v adminu má přednost před kódem; co v adminu nikdo nezměnil, se dál
+mění v kódu. Co jde upravit a s jakými limity, určuje jediná tabulka
+`src/lib/obsah/sekce.ts`, podle ní se kreslí formulář i kontroluje uložení.
+
+**Web na databázi nestojí.** Stránka je statická, texty jsou v mezipaměti
+a zveřejnění je zneplatní. Když databáze neodpovídá, web ukazuje poslední
+známou podobu. Bez databáze nebo bez migrace `0010` ukáže texty z kódu.
+
+**Nasazení:** pustit migraci `0010_obsah_webu.sql` (založí tabulku i veřejný
+bucket `web-fotky`) a zkontrolovat `supabase/kontrola.sql`. Na pořadí s webem
+nezáleží: dokud migrace chybí, web ukazuje texty z kódu a redakce jen napíše,
+co je potřeba pustit. `SUPABASE_URL` musí být nastavená už při buildu, podle ní se
+povolí zmenšování nahraných fotek. Čísla 0008 a 0009 patří rozpracovaným
+větvím, tahle část na nich nezávisí.
+
+### SEO a AI vyhledávače
+
+- **Adresa webu je s `www`** (`SITE.url`). Bez `www` jen přesměrovává, takže
+  canonical, hreflang, sitemap i data pro Google musí mít `www`.
+- **Data pro Google** (`src/lib/seo.ts`) se skládají z textů na stránce: ceny
+  z karet nabídky, otevírací doba, časté dotazy, fotky. Nic v nich není, co by
+  na stránce nebylo vidět — to je pravidlo Googlu.
+- **`/llms.txt`** (`src/app/llms.txt/route.ts`) popisuje krámek pro ChatGPT,
+  Perplexity a spol., taky z aktuálních textů.
+- **`sitemap.xml`** uvádí datum poslední změny v adminu.
 
 ### Aplikace v mobilu
 
@@ -210,7 +274,7 @@ ne jako hotový výsledek), takže se cizí práce neztratí.
    `0006_vyplata.sql`, pro kolonku Nesnězeno `0007_nesnezeno.sql`. Pusťte
    je **před** nasazením nového webu; dokud v databázi nejsou, stránka
    Výplata to napíše a nic z ní neuloží a kolonka Nesnězeno se ve
-   formuláři tržby neukáže. `0007` zároveň přesune už zapsané částky
+   formuláři tržby neukáže. Pro redakci webu je to `0010_obsah_webu.sql`. `0007` zároveň přesune už zapsané částky
    Nesnězeno z kolonky ostatní (dny ze sešitu) a z karty (18. 9. 2026)
    do nové kolonky; součet dne se nemění.
 3. V Supabase → Project Settings → API zkopírujte URL projektu a **tajný**
@@ -242,8 +306,8 @@ funkce skončí odmítnutím.
 #### Kontrola po nasazení
 
 Po spuštění migrací vložte do SQL editoru **`supabase/kontrola.sql`**. Nic
-nemění, jen projde osm bodů (tabulky, RLS, politiky, obě funkce, práva na
-jejich spuštění, výchozí řádky) a u každého napíše OK nebo CHYBA i s tím,
+nemění, jen projde všechny body (tabulky, RLS, politiky, obě funkce, práva na
+jejich spuštění, výchozí řádky, verze webu a bucket na fotky) a u každého napíše OK nebo CHYBA i s tím,
 co je špatně. Sama kontrola je ověřená proti rozbitým stavům: umí poznat
 vypnuté RLS, přidanou politiku i omylem povolené spuštění funkce veřejnou
 rolí.
@@ -255,6 +319,7 @@ rolí.
 - Příležitosti a stavy objednávek, kategorie výdajů: `src/lib/admin/types.ts`
 - Výpočty kolem peněz a export CSV: `src/lib/admin/penize.ts`
 - Schéma databáze: `supabase/migrations/`
+- Redakce webu: `src/lib/obsah/` — co jde upravit (`sekce.ts`), skládání a kontrola (`sloz.ts`), čtení pro web (`verejny.ts`)
 - Ukládání a synchronizace: `src/lib/admin/store.ts`, `src/lib/admin/db.ts`
 
 Barvy grafů (`src/components/admin/charts.tsx`) prošly kontrolou na

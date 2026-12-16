@@ -15,9 +15,4 @@ export function getDictionary(locale: string): Dictionary {
   return isLocale(locale) ? DICTS[locale] : DICTS[defaultLocale];
 }
 
-/** Cesta na druhý jazyk pro přepínač (web má jen jednu stránku). */
-export function altLocalePath(locale: Locale): string {
-  return locale === "cs" ? "/en" : "/";
-}
-
 export type { Dictionary };

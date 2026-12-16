@@ -283,11 +283,72 @@ button {
   transform: scale(1.05);
 }
 
+/* Časté dotazy */
+.dotazy details {
+  border-top: 1px solid rgba(109, 122, 82, 0.28);
+}
+
+.dotazy details:last-child {
+  border-bottom: 1px solid rgba(109, 122, 82, 0.28);
+}
+
+.dotazy summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dotazy summary::-webkit-details-marker {
+  display: none;
+}
+
+.dotazy summary::after {
+  content: "+";
+  font-family: var(--font-ui), sans-serif;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--gilt-deep);
+}
+
+.dotazy details[open] summary::after {
+  content: "–";
+}
+
+.dotazy h3 {
+  font-size: 1.2rem;
+  font-style: normal;
+}
+
+.dotazy p {
+  max-width: 40em;
+  margin: 0;
+  padding-bottom: 1.3rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
 /* Wallpaper — mobile disable fixed attachment */
 @media (max-width: 768px) {
   .wallpaper-feature {
     background-attachment: scroll !important;
   }
+}
+
+/* Hero — nájezd textu. V CSS, ne v JavaScriptu: text je vidět hned po
+   načtení stránky a nečeká, až se stáhne a spustí zbytek kódu. */
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.hero-text {
+  animation: hero-text 1.2s var(--ease-growth) backwards;
 }
 
 /* Hero — continuous marquee of shop photos */

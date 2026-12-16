@@ -3,16 +3,21 @@
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
-import { isShopOpen } from "@/lib/hours";
+import { hodinyRadky, isShopOpen } from "@/lib/hours";
 
 export function Visit({ t }: { t: Dictionary }) {
   const { CONTACT, VISIT, UI } = t;
-  const [open, setOpen] = useState(() => isShopOpen(new Date()));
+  const { hours } = CONTACT;
+  // Stránka je uložená dopředu, takže „právě otevřeno" ví až prohlížeč.
+  // Do té doby je místo prázdné; v HTML by zůstal stav z doby uložení.
+  const [open, setOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const id = window.setInterval(() => setOpen(isShopOpen(new Date())), 30_000);
+    const zjisti = () => setOpen(isShopOpen(new Date(), hours));
+    zjisti();
+    const id = window.setInterval(zjisti, 30_000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [hours]);
 
   const q = encodeURIComponent(SITE.mapsQuery);
   const mapEmbed = `https://maps.google.com/maps?q=${q}&z=16&hl=${t.locale}&output=embed`;
@@ -73,38 +78,47 @@ export function Visit({ t }: { t: Dictionary }) {
           <VisitColumn heading={UI.visitOpen}>
             <div
               className="flex items-center gap-2"
-              style={{ marginBottom: "0.8rem" }}
+              style={{ marginBottom: "0.8rem", minHeight: "1.5rem" }}
             >
-              <span
-                className={open ? "open-dot" : "closed-dot"}
-                aria-hidden="true"
-              />
-              <span
-                style={{
-                  fontFamily: "var(--font-ui)",
-                  fontSize: "0.85rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: open ? "var(--sage-deep)" : "var(--stone)",
-                }}
-              >
-                {open ? UI.visitOpenNow : UI.visitClosedNow}
-              </span>
+              {open !== null && (
+                <>
+                  <span
+                    className={open ? "open-dot" : "closed-dot"}
+                    aria-hidden="true"
+                  />
+                  <span
+                    style={{
+                      fontFamily: "var(--font-ui)",
+                      fontSize: "0.85rem",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: open ? "var(--sage-deep)" : "var(--stone)",
+                    }}
+                  >
+                    {open ? UI.visitOpenNow : UI.visitClosedNow}
+                  </span>
+                </>
+              )}
             </div>
-            <ul
+            <dl
               style={{
-                listStyle: "none",
                 margin: 0,
-                padding: 0,
+                display: "grid",
+                gridTemplateColumns: "max-content 1fr",
+                columnGap: "0.9rem",
                 fontFamily: "var(--font-ui)",
                 fontSize: "0.95rem",
                 color: "var(--ink-soft)",
                 lineHeight: 1.9,
               }}
             >
-              <li style={{ whiteSpace: "pre" }}>{CONTACT.hours.weekdays}</li>
-              <li style={{ whiteSpace: "pre" }}>{CONTACT.hours.weekend}</li>
-            </ul>
+              {hodinyRadky(hours, t.locale).map((r) => (
+                <div key={r.dny} style={{ display: "contents" }}>
+                  <dt>{r.dny}</dt>
+                  <dd style={{ margin: 0 }}>{r.cas}</dd>
+                </div>
+              ))}
+            </dl>
           </VisitColumn>
 
           {/* Contact */}

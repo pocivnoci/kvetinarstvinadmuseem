@@ -53,6 +53,7 @@ export function About({ t }: { t: Dictionary }) {
               fill
               sizes="(min-width: 768px) 40vw, 100vw"
               className="object-cover"
+              style={{ objectPosition: ABOUT.image.pozice }}
             />
             {/* Gilt corner frame */}
             <div

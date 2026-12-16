@@ -1,3 +1,4 @@
+import { hodinyKratce, type Hodiny } from "@/lib/hours";
 import { SITE } from "@/lib/site";
 
 /**
@@ -13,7 +14,8 @@ import { SITE } from "@/lib/site";
  *
  *  Pozn.: kontaktní kanály (telefon, e-mail, IG, mapa) berou adresu ze
  *  `src/lib/site.ts`, aby telefon nežil na dvou místech. Když se mění
- *  číslo, mění se tam — ne tady.
+ *  číslo, mění se tam — ne tady. Otevírací doba se mění v adminu
+ *  (Web → Otevírací doba) a sem se doplní sama.
  */
 
 /** Ikony, které umí <OdkazIkona>. Nová ikona = nový case v Odkazy.tsx. */
@@ -31,8 +33,8 @@ export type Odkaz = {
   id: string;
   /** Text v tlačítku. */
   label: string;
-  /** Druhý řádek pod labelem. Nepovinný. */
-  sublabel?: string;
+  /** Druhý řádek pod labelem. Nepovinný. Funkce = text s otevírací dobou. */
+  sublabel?: string | ((hodiny: Hodiny) => string);
   href: string;
   icon: OdkazIcon;
   /** false = řádek zůstane v souboru, ale na stránce se nevykreslí. */
@@ -56,12 +58,14 @@ export type Odkaz = {
   utm?: boolean;
 };
 
+export const WOLT_URL = "https://wolt.com/cs/cze/prague/venue/kvetiny-nad-museem";
+
 export const ODKAZY: Odkaz[] = [
   {
     id: "wolt",
     label: "Objednat na Woltu",
     sublabel: "Kytice k vám domů, i dnes",
-    href: "https://wolt.com/cs/cze/prague/venue/kvetiny-nad-museem",
+    href: WOLT_URL,
     icon: "wolt",
     enabled: true,
     order: 2,
@@ -70,7 +74,7 @@ export const ODKAZY: Odkaz[] = [
   {
     id: "telefon",
     label: "Zavolat",
-    sublabel: `${SITE.phone} · Po–Pá 8–18`,
+    sublabel: (hodiny) => `${SITE.phone} · ${hodinyKratce(hodiny, "cs")}`,
     href: SITE.phoneHref,
     icon: "phone",
     enabled: true,
@@ -135,10 +139,6 @@ export const ODKAZY_PAGE = {
 
   hours: {
     heading: "Otevírací doba",
-    rows: [
-      { days: "Pondělí – pátek", time: "8:00 – 18:00" },
-      { days: "Sobota a neděle", time: "zavřeno" },
-    ],
   },
 
   address: "Vinohradská\u00a06 · 120\u00a000 Praha\u00a02 — Vinohrady",
@@ -154,6 +154,8 @@ export const ODKAZY_PAGE = {
 } as const;
 
 /** Položky k vykreslení: jen zapnuté, seřazené podle `order`. */
-export function aktivniOdkazy(): Odkaz[] {
-  return ODKAZY.filter((o) => o.enabled).sort((a, b) => a.order - b.order);
+export function aktivniOdkazy(hodiny: Hodiny) {
+  return ODKAZY.filter((o) => o.enabled)
+    .sort((a, b) => a.order - b.order)
+    .map((o) => ({ ...o, sublabel: typeof o.sublabel === "function" ? o.sublabel(hodiny) : o.sublabel }));
 }

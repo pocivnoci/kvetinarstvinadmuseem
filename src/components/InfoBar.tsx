@@ -4,7 +4,8 @@ export function InfoBar({ t }: { t: Dictionary }) {
   const ITEMS = t.INFOBAR;
   return (
     <section
-      aria-label="Základní informace"
+      id="prouzek"
+      aria-label={t.UI.infoAria}
       style={{
         background: "var(--sage-deep)",
         color: "var(--cream)",

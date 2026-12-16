@@ -191,6 +191,7 @@ export function Gallery({ t }: { t: Dictionary }) {
                 fill
                 sizes="(min-width: 768px) 420px, 80vw"
                 className="object-cover select-none pointer-events-none"
+                style={{ objectPosition: slide.pozice }}
                 draggable={false}
               />
               <div
@@ -225,13 +226,13 @@ export function Gallery({ t }: { t: Dictionary }) {
       {/* Dots */}
       <div className="container">
         <div className="flex items-center justify-between gap-4 mt-8">
-          <div className="flex items-center gap-2" role="tablist" aria-label={UI.slides}>
+          <div className="flex flex-wrap items-center gap-2 min-w-0" role="tablist" aria-label={UI.slides}>
             {GALLERY.slides.map((slide, i) => (
               <button
                 key={slide.src}
                 role="tab"
                 aria-selected={i === active}
-                aria-label={`${UI.galleryGoTo} ${slide.caption}`}
+                aria-label={`${UI.galleryGoTo} ${slide.caption || i + 1}`}
                 onClick={() => goTo(i)}
                 style={{
                   height: "8px",
@@ -246,7 +247,7 @@ export function Gallery({ t }: { t: Dictionary }) {
             ))}
           </div>
           <span
-            className="eyebrow"
+            className="eyebrow flex-shrink-0"
             style={{ fontSize: "0.65rem", opacity: 0.7 }}
           >
             {GALLERY.hint}

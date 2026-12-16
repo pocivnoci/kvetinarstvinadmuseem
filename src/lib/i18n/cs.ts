@@ -1,4 +1,8 @@
+import { HODINY, hodinyKratce, hodinyVeta } from "../hours";
 import { SITE } from "../site";
+
+/** Fotka na webu. `pozice` říká, co má zůstat vidět, když se fotka ořízne („50% 20%"). */
+export type Fotka = { src: string; alt: string; pozice?: string };
 
 export type SeasonKey = "spring" | "summer" | "autumn" | "winter";
 
@@ -55,10 +59,7 @@ export const cs = {
     emailHref: SITE.emailHref,
     instagram: SITE.instagram,
     instagramUrl: SITE.instagramUrl,
-    hours: {
-      weekdays: "Po–Pá  8:00 – 18:00",
-      weekend: "So–Ne    zavřeno",
-    },
+    hours: HODINY,
   },
 
   NAV_LINKS: [
@@ -117,7 +118,7 @@ export const cs = {
       { src: "/images/hero/hero-6.jpg", alt: "Kytice růží a chryzantém v modrých a růžových tónech", caption: "Vazby na míru" },
       { src: "/images/hero/hero-7.jpg", alt: "Jemná kytice růží s bílou kartičkou k přání", caption: "Ke každé příležitosti" },
       { src: "/images/hero/hero-8.jpg", alt: "Malované vázy s pokojovými rostlinami na stole", caption: "Vázy, keramika a rostliny" },
-    ],
+    ] as (Fotka & { caption: string })[],
   },
 
   BRAND_STRIP: {
@@ -130,6 +131,7 @@ export const cs = {
     title: "Kytice od rodiny, ne od pásu.",
     body: "Květiny vybíráme každý den u prověřených velkoobchodů — abyste si mohli vybrat i mimo sezónu. Poradíme vám napříč rozpočtem: od drobné kytice do ruky za 200 Kč po velkou vazbu na míru.",
     cta: { label: "Prohlédnout kytice", href: "#galerie" },
+    image: { src: "/images/wallpaper.jpg", alt: "" } as Fotka,
   },
 
   SEASONS,
@@ -175,7 +177,7 @@ export const cs = {
       { src: "/images/shop-5.jpg", alt: "Malovaná skříňka se svěžími květinami v krámku" },
       { src: "/images/shop-6.jpg", alt: "Růžový stůl s vázanými růžemi" },
       { src: "/images/shop-7.jpg", alt: "Regál s věnci a svícemi" },
-    ],
+    ] as Fotka[],
   },
 
   DEKORACE: {
@@ -191,7 +193,7 @@ export const cs = {
       { src: "/images/dekorace/dekorace-6.jpg", alt: "Stěna sušených věnců na staré okenici v krámku" },
       { src: "/images/dekorace/dekorace-7.jpg", alt: "Drobné vazby a věnečky na stolku" },
       { src: "/images/dekorace/dekorace-8.jpg", alt: "Sušená vazba v bordó a broskvových tónech" },
-    ],
+    ] as Fotka[],
   },
 
   ROSTLINY: {
@@ -207,7 +209,7 @@ export const cs = {
       { src: "/images/rostliny/rostliny-6.jpg", alt: "Barevné sukulenty ve zlatých květináčích" },
       { src: "/images/rostliny/rostliny-7.jpg", alt: "Vzrostlý stromek v bílém květináči" },
       { src: "/images/rostliny/rostliny-8.jpg", alt: "Croton s červenolistými listy zblízka" },
-    ],
+    ] as Fotka[],
   },
 
   ABOUT: {
@@ -221,7 +223,7 @@ export const cs = {
     pullQuote:
       "Roky jsem vázala květiny pro někoho jiného. Tohle je první krámek, který dělám doopravdy po svém.",
     pullQuoteBy: "— Adéla, zakladatelka",
-    image: { src: "/images/about.jpg", alt: "Bohatá vazba z dílny Květin nad museem" },
+    image: { src: "/images/about.jpg", alt: "Bohatá vazba z dílny Květin nad museem" } as Fotka,
   },
 
   GALLERY: {
@@ -246,7 +248,7 @@ export const cs = {
       { src: "/images/gallery/g-14.jpg", alt: "Modrá hortenzie zabalená v papíru před tapetou", caption: "Modrá hortenzie", tone: "var(--moss)" },
       { src: "/images/gallery/g-15.jpg", alt: "Kytice v bordó a bílých tónech", caption: "Bordó ladění", tone: "var(--terracotta)" },
       { src: "/images/gallery/g-16.jpg", alt: "Kytice na okenním parapetu u vchodu", caption: "Kytice u okna", tone: "var(--shell-warm)" },
-    ],
+    ] as (Fotka & { caption: string; tone: string })[],
   },
 
   REVIEWS: {
@@ -300,7 +302,7 @@ export const cs = {
   },
 
   INFOBAR: [
-    { label: "Otevřeno", value: "Po–Pá 8–18", href: "" },
+    { label: "Otevřeno", value: hodinyKratce(HODINY, "cs"), href: "" },
     { label: "Kde", value: "Vinohradská 6 · metro Muzeum", href: "" },
     { label: "Blízko", value: "5 min od Václavského nám.", href: "" },
     { label: "Doručení", value: "po celé Praze", href: "" },
@@ -313,6 +315,7 @@ export const cs = {
     orderBouquet: "Objednat kytici",
     menuOpen: "Otevřít menu",
     menuClose: "Zavřít menu",
+    infoAria: "Základní informace",
     heroSection: "Úvod — rodinné květinářství Květiny nad museem",
     slides: "Snímky",
     priceFrom: "Od",
@@ -342,15 +345,22 @@ export const cs = {
     switchLangAria: "Switch to English",
   },
 
+  DOTAZY: {
+    eyebrow: "Dobré vědět",
+    title: "Časté dotazy",
+  },
+
+  // Ukazuje se na stránce, v datech pro Google i v /llms.txt.
   FAQ: [
     { q: "Kde Květiny nad museem najdu?", a: "Na adrese Vinohradská 6, Praha 2 — Vinohrady, pár kroků od Národního muzea a stanice metra Muzeum (linky A a C)." },
-    { q: "Jaká je otevírací doba?", a: "Otevřeno máme pondělí až pátek od 8:00 do 18:00. O víkendu (sobota, neděle) je zavřeno." },
+    { q: "Jaká je otevírací doba?", a: hodinyVeta(HODINY, "cs") },
     { q: "Doručujete květiny po Praze?", a: "Ano, kytice i vazby doručujeme po celé Praze. Doručení je nejlepší domluvit telefonicky na +420 770 401 834." },
     { q: "Děláte svatby, smuteční vazby a firemní akce?", a: "Ano. Vážeme svatební floristiku, smuteční vazby i výzdobu pro otevření a firemní akce — vše na míru a po domluvě, ideálně s předstihem." },
     { q: "Vážete kytice na míru?", a: "Ano. Kytici uvážeme podle barvy, příležitosti i rozpočtu — často během chvíle přímo v krámku." },
     { q: "Máte květiny jen v sezóně?", a: "Ne. Díky odběru u prověřených velkoobchodů nabízíme širokou nabídku po celý rok — najdete u nás pivoňky i mimo jejich krátkou sezónu a růže po celý rok." },
     { q: "Máte i levnější kytice, třeba od 200 Kč?", a: "Ano. Začínáme u malých ručně vázaných kytic a jednotlivých květin už od 200 Kč — a vyjdeme vám vstříc napříč rozpočtem až po velké vazby na míru." },
     { q: "Jste blízko Václavského náměstí a centra Prahy?", a: "Ano. Najdete nás na adrese Vinohradská 6 na Vinohradech, pár minut pěšky od Václavského náměstí, Národního muzea a stanice metra Muzeum (linky A a C)." },
+    { q: "Dají se kytice objednat online?", a: "Ano. Kytice s doručením domů objednáte přes Wolt, kde nás najdete jako Květiny nad museem. Kytici na míru domluvíme po telefonu, na WhatsAppu nebo e-mailem." },
   ],
 
   SERVICES: [

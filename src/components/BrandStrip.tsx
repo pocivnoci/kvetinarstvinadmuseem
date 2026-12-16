@@ -4,6 +4,7 @@ export function BrandStrip({ t }: { t: Dictionary }) {
   const { BRAND_STRIP } = t;
   return (
     <section
+      id="co-najdete"
       style={{
         paddingTop: "var(--space-5)",
         paddingBottom: "var(--space-5)",
@@ -11,7 +12,7 @@ export function BrandStrip({ t }: { t: Dictionary }) {
         position: "relative",
         zIndex: 2,
       }}
-      aria-label="Co u nás najdete"
+      aria-label={BRAND_STRIP.eyebrow}
     >
       <div className="container">
         <div className="grid grid-cols-1 items-baseline gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">

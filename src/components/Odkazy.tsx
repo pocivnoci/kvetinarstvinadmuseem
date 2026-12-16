@@ -1,6 +1,6 @@
 import { aktivniOdkazy, ODKAZY_PAGE, type OdkazIcon } from "@/data/odkazy";
 import { withUtm, type OdkazSrc } from "@/lib/odkazy-utm";
-import { isShopOpen } from "@/lib/hours";
+import { hodinyRadkyCele, isShopOpen, type Hodiny } from "@/lib/hours";
 import { OdkazyTracking } from "./OdkazyTracking";
 
 /**
@@ -97,9 +97,9 @@ function OdkazIkona({ icon }: { icon: OdkazIcon }) {
   }
 }
 
-export function Odkazy({ src }: { src: OdkazSrc | null }) {
-  const odkazy = aktivniOdkazy();
-  const open = isShopOpen(new Date());
+export function Odkazy({ src, hodiny }: { src: OdkazSrc | null; hodiny: Hodiny }) {
+  const odkazy = aktivniOdkazy(hodiny);
+  const open = isShopOpen(new Date(), hodiny);
 
   return (
     <main className="odkazy-page">
@@ -251,11 +251,11 @@ export function Odkazy({ src }: { src: OdkazSrc | null }) {
                   color: "var(--ink-soft)",
                 }}
               >
-                {ODKAZY_PAGE.hours.rows.map((row) => (
-                  <div key={row.days} style={{ display: "contents" }}>
-                    <dt style={{ margin: 0 }}>{row.days}</dt>
+                {hodinyRadkyCele(hodiny, "cs").map((row) => (
+                  <div key={row.dny} style={{ display: "contents" }}>
+                    <dt style={{ margin: 0 }}>{row.dny}</dt>
                     <dd style={{ margin: 0, fontVariantNumeric: "tabular-nums" }}>
-                      {row.time}
+                      {row.cas}
                     </dd>
                   </div>
                 ))}

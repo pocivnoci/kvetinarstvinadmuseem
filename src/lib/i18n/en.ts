@@ -1,3 +1,4 @@
+import { HODINY, hodinyKratce, hodinyVeta } from "../hours";
 import { SITE } from "../site";
 import type { Dictionary, SeasonKey } from "./cs";
 
@@ -54,10 +55,7 @@ export const en: Dictionary = {
     emailHref: SITE.emailHref,
     instagram: SITE.instagram,
     instagramUrl: SITE.instagramUrl,
-    hours: {
-      weekdays: "Mon–Fri  8:00 – 18:00",
-      weekend: "Sat–Sun  closed",
-    },
+    hours: HODINY,
   },
 
   NAV_LINKS: [
@@ -126,6 +124,7 @@ export const en: Dictionary = {
     title: "Flowers from a family, not a factory line.",
     body: "We hand-pick flowers every day from trusted wholesalers — so you can choose even out of season. We'll help across any budget: from a small bouquet in hand for 200 CZK to a large custom arrangement.",
     cta: { label: "See the bouquets", href: "#galerie" },
+    image: { src: "/images/wallpaper.jpg", alt: "" },
   },
 
   SEASONS,
@@ -294,7 +293,7 @@ export const en: Dictionary = {
   },
 
   INFOBAR: [
-    { label: "Open", value: "Mon–Fri 8–18", href: "" },
+    { label: "Open", value: hodinyKratce(HODINY, "en"), href: "" },
     { label: "Where", value: "Vinohradská 6 · metro Muzeum", href: "" },
     { label: "Nearby", value: "5 min from Wenceslas Sq.", href: "" },
     { label: "Delivery", value: "across Prague", href: "" },
@@ -306,6 +305,7 @@ export const en: Dictionary = {
     orderBouquet: "Order flowers",
     menuOpen: "Open menu",
     menuClose: "Close menu",
+    infoAria: "Key information",
     heroSection: "Intro — Květiny nad museem family flower shop",
     slides: "Slides",
     priceFrom: "From",
@@ -335,15 +335,21 @@ export const en: Dictionary = {
     switchLangAria: "Přepnout do češtiny",
   },
 
+  DOTAZY: {
+    eyebrow: "Good to know",
+    title: "Frequently asked questions",
+  },
+
   FAQ: [
     { q: "Where can I find Květiny nad museem?", a: "At Vinohradská 6, Prague 2 — Vinohrady, a few steps from the National Museum and the Muzeum metro station (lines A and C)." },
-    { q: "What are your opening hours?", a: "We're open Monday to Friday from 8:00 to 18:00. Closed on weekends." },
+    { q: "What are your opening hours?", a: hodinyVeta(HODINY, "en") },
     { q: "Do you deliver flowers across Prague?", a: "Yes, we deliver bouquets and arrangements across Prague. Delivery is best arranged by phone at +420 770 401 834." },
     { q: "Do you do weddings, funeral flowers and corporate events?", a: "Yes. We create wedding floristry, funeral arrangements and décor for openings and corporate events — all bespoke and by arrangement, ideally booked ahead." },
     { q: "Do you tie custom bouquets?", a: "Yes. We'll tie a bouquet to your colour, occasion and budget — often within minutes, right in the shop." },
     { q: "Are your flowers only seasonal?", a: "No. Thanks to trusted wholesalers we offer a wide selection year-round — you'll find peonies even outside their short season, and roses all year." },
     { q: "Do you have more affordable bouquets, say from 200 CZK?", a: "Yes. We start with small hand-tied bouquets and single stems from 200 CZK — and we'll work with you across any budget up to large custom arrangements." },
     { q: "Are you near Wenceslas Square and the city centre?", a: "Yes. You'll find us at Vinohradská 6 in Vinohrady, a few minutes' walk from Wenceslas Square, the National Museum and the Muzeum metro station (lines A and C)." },
+    { q: "Can I order flowers online?", a: "Yes. You can order bouquets with home delivery on Wolt, where you'll find us as Květiny nad museem. For a custom bouquet, call us, message us on WhatsApp or send an email." },
   ],
 
   SERVICES: [

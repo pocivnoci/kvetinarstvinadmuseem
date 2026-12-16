@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Odkazy } from "@/components/Odkazy";
 import { ODKAZY_PAGE } from "@/data/odkazy";
+import { getDictionary } from "@/lib/i18n";
+import { nactiSlovnik } from "@/lib/obsah/verejny";
 import { parseSrc } from "@/lib/odkazy-utm";
 import { SITE } from "@/lib/site";
 
@@ -55,10 +57,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function OdkazyPage({
+export default async function OdkazyPage({
   searchParams,
 }: {
   searchParams: { src?: string | string[] };
 }) {
-  return <Odkazy src={parseSrc(searchParams.src)} />;
+  // Stránka z QR kódu se musí otevřít vždycky. Když databáze neodpoví, platí
+  // otevírací doba z kódu.
+  const t = await nactiSlovnik("cs").catch(() => getDictionary("cs"));
+  return <Odkazy src={parseSrc(searchParams.src)} hodiny={t.CONTACT.hours} />;
 }

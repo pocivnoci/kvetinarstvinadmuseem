@@ -16,6 +16,7 @@ const NAV: { href: string; label: string; icon: IconName; short?: string }[] = [
   { href: "/admin/zakaznici", label: "Zákazníci", icon: "people" },
   { href: "/admin/kalkulacka", label: "Kalkulačka kytice", icon: "calc", short: "Kalkulačka" },
   { href: "/admin/svatky", label: "Svátky a sezóna", icon: "star", short: "Svátky" },
+  { href: "/admin/web", label: "Web: texty a fotky", icon: "web", short: "Web" },
   { href: "/admin/nastaveni", label: "Nastavení", icon: "settings" },
 ];
 

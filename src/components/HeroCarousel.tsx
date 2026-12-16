@@ -1,22 +1,16 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
 
 export function HeroCarousel({ t }: { t: Dictionary }) {
   const { HERO, UI } = t;
-  const slides = HERO.slides;
-  const track = [...slides, ...slides];
-  const [entered, setEntered] = useState(false);
-
-  useEffect(() => {
-    const id = setTimeout(() => setEntered(true), 80);
-    return () => clearTimeout(id);
-  }, []);
+  // Pás se posouvá o polovinu své délky, takže se musí skládat ze dvou
+  // stejných půlek a každá půlka musí být širší než obrazovka.
+  const pulka = Array.from({ length: Math.ceil(8 / HERO.slides.length) }, () => HERO.slides).flat();
+  const track = [...pulka, ...pulka];
 
   return (
     <section
+      id="uvod"
       aria-label={UI.heroSection}
       className="relative w-full overflow-hidden"
       style={{ minHeight: "min(100svh, 920px)", background: "var(--noir)" }}
@@ -25,7 +19,8 @@ export function HeroCarousel({ t }: { t: Dictionary }) {
       <div className="absolute inset-0" aria-hidden="true">
         <div
           className="hero-marquee-track flex h-full"
-          style={{ width: "max-content" }}
+          // 12 s na fotku, ať se s víc fotkami pás nezrychlí.
+          style={{ width: "max-content", animationDuration: `${pulka.length * 12}s` }}
         >
           {track.map((slide, i) => (
             <div
@@ -40,6 +35,7 @@ export function HeroCarousel({ t }: { t: Dictionary }) {
                 priority={i < 2}
                 sizes="520px"
                 className="object-cover"
+                style={{ objectPosition: slide.pozice }}
               />
             </div>
           ))}
@@ -62,35 +58,31 @@ export function HeroCarousel({ t }: { t: Dictionary }) {
           className="container h-full flex items-center"
           style={{ minHeight: "min(100svh, 920px)", paddingTop: "6rem", paddingBottom: "4rem" }}
         >
-          <div
-            style={{
-              maxWidth: "40rem",
-              opacity: entered ? 1 : 0,
-              transform: entered ? "translateY(0)" : "translateY(24px)",
-              transition:
-                "opacity 1.2s var(--ease-growth), transform 1.2s var(--ease-growth)",
-            }}
-          >
-            <span className="eyebrow" style={{ color: "var(--gilt-light)" }}>
-              {HERO.eyebrow}
-            </span>
-            <h1
-              style={{
-                color: "var(--cream)",
-                marginTop: "1.4rem",
-                marginBottom: "1.6rem",
-                fontSize: "clamp(3rem, 7.5vw, 6.4rem)",
-                lineHeight: 0.98,
-                letterSpacing: "-0.02em",
-                textShadow: "0 2px 40px rgba(0,0,0,0.45)",
-              }}
-            >
-              Květiny
-              <br />
-              <span style={{ fontStyle: "italic", color: "var(--cream)" }}>
-                nad&nbsp;museem
+          <div className="hero-text" style={{ maxWidth: "40rem" }}>
+            {/* Malý text patří do nadpisu: samotný název neříká, že je to
+                květinářství a kde. Vypadá to stejně jako dva samostatné řádky. */}
+            <h1 style={{ marginBottom: "1.6rem", fontSize: "1rem", lineHeight: 1.6 }}>
+              <span className="eyebrow" style={{ color: "var(--gilt-light)", fontVariationSettings: "normal" }}>
+                {HERO.eyebrow}
+              </span>{" "}
+              <span
+                style={{
+                  display: "block",
+                  color: "var(--cream)",
+                  marginTop: "1.4rem",
+                  fontSize: "clamp(3rem, 7.5vw, 6.4rem)",
+                  lineHeight: 0.98,
+                  letterSpacing: "-0.02em",
+                  textShadow: "0 2px 40px rgba(0,0,0,0.45)",
+                }}
+              >
+                Květiny
+                <br />
+                <span style={{ fontStyle: "italic", color: "var(--cream)" }}>
+                  nad&nbsp;museem
+                </span>
+                <span style={{ color: "var(--gilt-light)" }}>.</span>
               </span>
-              <span style={{ color: "var(--gilt-light)" }}>.</span>
             </h1>
             <p
               style={{

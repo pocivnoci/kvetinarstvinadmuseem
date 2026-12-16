@@ -108,6 +108,34 @@ kontroly as (
          case when (select count(*) from public.settings) = 1
                and (select count(*) from public.sync_state) = 1
               then 'OK' else 'CHYBA — chybí výchozí řádek' end
+
+  -- 11) Redakce webu (0010): verze jsou zamčené pro veřejné role a ani
+  --     server je nesmí přepsat nebo smazat.
+  --     (to_regclass: když tabulka chybí, kontrola nespadne)
+  union all
+  select 11,
+         'Redakce webu: tabulka verzí (0010)',
+         coalesce((select case when c.relrowsecurity then 'RLS zapnuté' else 'RLS VYPNUTÉ' end
+                     from pg_class c where c.oid = to_regclass('public.web_obsah')), 'tabulka chybí'),
+         case when (select c.relrowsecurity from pg_class c where c.oid = to_regclass('public.web_obsah'))
+               and not exists (
+                 select 1 from unnest(array['anon','authenticated']) r,
+                               unnest(array['select','insert','update','delete']) p
+                  where has_table_privilege(r, to_regclass('public.web_obsah'), p))
+               and has_table_privilege('service_role', to_regclass('public.web_obsah'), 'select')
+               and has_table_privilege('service_role', to_regclass('public.web_obsah'), 'insert')
+               and not has_table_privilege('service_role', to_regclass('public.web_obsah'), 'update')
+               and not has_table_privilege('service_role', to_regclass('public.web_obsah'), 'delete')
+              then 'OK' else 'CHYBA — pusťte migraci 0010, nebo jsou práva k tabulce špatně' end
+
+  -- 12) Fotky na web musí být veřejné, jinak je návštěvník neuvidí.
+  union all
+  select 12,
+         'Redakce webu: veřejný bucket na fotky (0010)',
+         coalesce((select case when public then 'veřejný' else 'SOUKROMÝ' end
+                     from storage.buckets where id = 'web-fotky'), 'bucket chybí'),
+         case when exists (select 1 from storage.buckets where id = 'web-fotky' and public)
+              then 'OK' else 'CHYBA — bucket chybí nebo není veřejný' end
 )
 select co as "kontrola", zjisteno as "zjištěno", vysledek as "výsledek"
 from kontroly order by poradi;

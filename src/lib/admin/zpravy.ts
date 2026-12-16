@@ -1,3 +1,4 @@
+import { DNY, hodinyKratce, type Hodiny } from "@/lib/hours";
 import { formatCzk, formatDate } from "./format";
 import type { Order } from "./types";
 
@@ -17,7 +18,6 @@ import type { Order } from "./types";
 
 /** 6. pád — vsazuje se do „čeká na Vás v …". */
 const KRAM_KDE = "Květinách nad museem, Vinohradská 6";
-const HODINY = "Otevřeno máme Po–Pá 8–18.";
 
 /** Co ještě zbývá doplatit. Záloha i cena jsou nepovinné. */
 function doplatek(o: Order): number | undefined {
@@ -34,15 +34,18 @@ function doplatek(o: Order): number | undefined {
  * Skládá se z podmíněných částí: cena i čas jsou v objednávce nepovinné,
  * takže natvrdo vložené `${price}` by zákazníkovi poslalo „kytice za
  * undefined Kč". Co v objednávce není, se do zprávy nedostane.
+ *
+ * Otevírací doba je ta z webu (Web → Otevírací doba). null = zrovna se
+ * nepodařilo zjistit, pak ji radši vynecháme, než poslat starou.
  */
-export function zpravaHotovo(o: Order): string {
+export function zpravaHotovo(o: Order, hodiny: Hodiny | null): string {
   const kus: string[] = ["Dobrý den,"];
 
   if (o.fulfillment === "rozvoz") {
     kus.push(`kytice je hotová, vezeme ji ${formatDate(o.date)}${o.time ? ` kolem ${o.time}` : ""}.`);
   } else {
     kus.push(`kytice je hotová a čeká na Vás v ${KRAM_KDE}.`);
-    kus.push(HODINY);
+    if (hodiny && DNY.some((den) => hodiny[den])) kus.push(`Otevřeno máme ${hodinyKratce(hodiny, "cs")}.`);
   }
 
   const zbyva = doplatek(o);

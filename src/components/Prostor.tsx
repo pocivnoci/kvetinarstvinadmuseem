@@ -1,10 +1,12 @@
 import Image from "next/image";
 import type { Dictionary } from "@/lib/i18n";
+import type { Fotka } from "@/lib/i18n/cs";
 
 export function Prostor({ t }: { t: Dictionary }) {
   const { PROSTOR } = t;
   return (
     <section
+      id="prostor"
       style={{
         paddingTop: "var(--space-6)",
         paddingBottom: "var(--space-6)",
@@ -75,7 +77,7 @@ function ProstorTile({
   placeholderColor,
   minHeight = "260px",
 }: {
-  image: { src: string; alt: string };
+  image: Fotka;
   spanRows?: boolean;
   placeholderColor: string;
   minHeight?: string;
@@ -96,6 +98,7 @@ function ProstorTile({
         fill
         sizes={spanRows ? "(min-width: 768px) 55vw, 100vw" : "(min-width: 768px) 35vw, 100vw"}
         className="object-cover"
+        style={{ objectPosition: image.pozice }}
       />
       {/* Warm overlay */}
       <div

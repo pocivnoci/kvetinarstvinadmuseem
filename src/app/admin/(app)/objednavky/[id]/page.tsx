@@ -7,6 +7,7 @@ import { useAdmin } from "@/lib/admin/store";
 import { formatCzk, formatDateLong, formatPhone, smsHref, telHref, waHref } from "@/lib/admin/format";
 import { findCustomerByPhone } from "@/lib/admin/select";
 import { zpravaHotovo } from "@/lib/admin/zpravy";
+import { useHodiny } from "@/lib/obsah/useHodiny";
 import { ORDER_STATUS, ORDER_STATUS_ORDER, type OrderStatus } from "@/lib/admin/types";
 import { OrderForm } from "@/components/admin/OrderForm";
 import { Card, Empty, Loading, PageHead, StatusBadge } from "@/components/admin/ui";
@@ -24,6 +25,7 @@ export default function ObjednavkaDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { doc, ready, update } = useAdmin();
+  const hodiny = useHodiny();
   const [editing, setEditing] = useState(false);
 
   if (!ready) return <Loading />;
@@ -149,7 +151,7 @@ export default function ObjednavkaDetailPage() {
             <dd>
               <div className="row">
                 <a
-                  href={waHref(order.customerPhone, zpravaHotovo(order))}
+                  href={waHref(order.customerPhone, zpravaHotovo(order, hodiny))}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-primary btn-sm"
@@ -158,11 +160,11 @@ export default function ObjednavkaDetailPage() {
                 </a>
                 {/* SMS musí být vedle: kdo WhatsApp nemá, tomu zpráva nedojde
                     a floristka o tom neví. */}
-                <a href={smsHref(order.customerPhone, zpravaHotovo(order))} className="btn btn-ghost btn-sm">
+                <a href={smsHref(order.customerPhone, zpravaHotovo(order, hodiny))} className="btn btn-ghost btn-sm">
                   Poslat SMS
                 </a>
               </div>
-              <p className="small zprava-nahled">{zpravaHotovo(order)}</p>
+              <p className="small zprava-nahled">{zpravaHotovo(order, hodiny)}</p>
             </dd>
             {order.customerEmail && (
               <>

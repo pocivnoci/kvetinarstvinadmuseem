@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { fontClassName } from "@/lib/fonts";
 import { getDictionary, locales } from "@/lib/i18n";
+import { nactiSlovnik } from "@/lib/obsah/verejny";
 import { SITE } from "@/lib/site";
 import "../globals.css";
 
@@ -13,7 +14,9 @@ export async function generateMetadata({
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
-  const t = getDictionary(params.locale);
+  // Layout má i /odkazy, a ta se musí otevřít i bez databáze. Hlavní stránku
+  // tohle neošidí: při výpadku se nepřekreslí vůbec (viz lib/obsah/verejny.ts).
+  const t = await nactiSlovnik(params.locale).catch(() => getDictionary(params.locale));
   const isCs = params.locale !== "en";
   const path = isCs ? "/" : "/en";
 
@@ -30,7 +33,7 @@ export async function generateMetadata({
     alternates: {
       canonical: path,
       languages: {
-        "cs-CZ": "/",
+        cs: "/",
         en: "/en",
         "x-default": "/",
       },

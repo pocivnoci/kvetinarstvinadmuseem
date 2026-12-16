@@ -4,12 +4,15 @@ export function WallpaperFeature({ t }: { t: Dictionary }) {
   const { WALLPAPER } = t;
   return (
     <section
+      id="pruh"
       className="wallpaper-feature relative"
       style={{
         minHeight: "90vh",
-        backgroundImage: "url('/images/wallpaper.jpg')",
+        // Přes zmenšovač obrázků: třetina původní velikosti souboru. Menší
+        // fotku mobilu nedávat, pruh je na výšku a byla by rozmazaná.
+        backgroundImage: `url('/_next/image?url=${encodeURIComponent(WALLPAPER.image.src)}&w=1920&q=75')`,
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: WALLPAPER.image.pozice ?? "center",
         backgroundAttachment: "fixed",
         backgroundColor: "var(--moss)",
         display: "flex",

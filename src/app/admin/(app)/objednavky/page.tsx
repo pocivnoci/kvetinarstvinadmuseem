@@ -6,6 +6,7 @@ import { useAdmin } from "@/lib/admin/store";
 import { formatCzk, formatDateShort, relativeDay, smsHref, todayIso, waHref } from "@/lib/admin/format";
 import { isActive, sortByDateTime } from "@/lib/admin/select";
 import { zpravaHotovo } from "@/lib/admin/zpravy";
+import { useHodiny } from "@/lib/obsah/useHodiny";
 import { ORDER_STATUS, ORDER_STATUS_ORDER, type OrderStatus } from "@/lib/admin/types";
 import { Card, Empty, LinkBtn, Loading, PageHead, StatusBadge } from "@/components/admin/ui";
 import { Ico } from "@/components/admin/icons";
@@ -14,6 +15,7 @@ type Filter = "otevrene" | "dnes" | "vse" | OrderStatus;
 
 export default function ObjednavkyPage() {
   const { doc, ready } = useAdmin();
+  const hodiny = useHodiny();
   const [filter, setFilter] = useState<Filter>("otevrene");
   const [q, setQ] = useState("");
   const today = todayIso();
@@ -106,14 +108,14 @@ export default function ObjednavkyPage() {
               {o.status === "hotova" && (
                 <div className="list-akce">
                   <a
-                    href={waHref(o.customerPhone, zpravaHotovo(o))}
+                    href={waHref(o.customerPhone, zpravaHotovo(o, hodiny))}
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn-ghost btn-sm"
                   >
                     WhatsApp: hotová
                   </a>
-                  <a href={smsHref(o.customerPhone, zpravaHotovo(o))} className="btn btn-ghost btn-sm">
+                  <a href={smsHref(o.customerPhone, zpravaHotovo(o, hodiny))} className="btn btn-ghost btn-sm">
                     SMS
                   </a>
                 </div>

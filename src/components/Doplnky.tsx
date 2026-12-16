@@ -18,7 +18,9 @@ export function Doplnky({ t }: { t: Dictionary }) {
       <div className="container">
         <DoplnkyGroupBlock group={DEKORACE} tint="var(--shell-warm)" />
         <div style={{ height: "var(--space-5)" }} />
-        <DoplnkyGroupBlock group={ROSTLINY} tint="var(--sage-pale)" />
+        <div id="rostliny">
+          <DoplnkyGroupBlock group={ROSTLINY} tint="var(--sage-pale)" />
+        </div>
       </div>
     </section>
   );
@@ -67,6 +69,7 @@ function DoplnkyGroupBlock({
               fill
               sizes="(min-width: 768px) 24vw, 48vw"
               className="object-cover"
+              style={{ objectPosition: image.pozice }}
             />
             <div
               aria-hidden="true"

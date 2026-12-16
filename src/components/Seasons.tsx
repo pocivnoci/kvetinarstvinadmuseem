@@ -60,15 +60,17 @@ export function Seasons({ t }: { t: Dictionary }) {
         <div className="container w-full">
           <div className="grid grid-cols-1 items-center gap-x-12 gap-y-6 md:grid-cols-2">
             {/* Text column */}
-            <div className="relative order-2 md:order-1 min-h-[min(34vh,280px)] md:min-h-[min(60vh,480px)]">
+            {/* Texty leží na sobě v jedné buňce, takže místo určuje nejdelší z nich. */}
+            <div className="grid order-2 md:order-1 min-h-[min(34vh,280px)] md:min-h-[min(60vh,480px)]">
               {SEASONS.map((s, i) => {
                 const active = i === activeIdx;
                 return (
                   <article
                     key={s.key}
                     aria-hidden={!active}
-                    className="absolute inset-0 flex flex-col justify-center"
+                    className="flex flex-col justify-center"
                     style={{
+                      gridArea: "1 / 1",
                       opacity: active ? 1 : 0,
                       transform: active
                         ? "translateY(0)"
@@ -107,7 +109,7 @@ export function Seasons({ t }: { t: Dictionary }) {
             </div>
 
             {/* Bouquet column */}
-            <div className="relative aspect-square w-full mx-auto order-1 md:order-2 max-w-[260px] md:max-w-[520px]">
+            <div className="relative aspect-square w-full mx-auto order-1 md:order-2 max-w-[min(260px,28vh)] md:max-w-[520px]">
               {SEASONS.map((s, i) => {
                 const active = i === activeIdx;
                 return (

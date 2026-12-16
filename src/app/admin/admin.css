@@ -1608,3 +1608,419 @@ button.ukol-nazev:hover {
   margin: 0.5rem 0 0;
   padding: 0.45rem 0.6rem;
 }
+
+/* ── Web: texty a fotky (redakce) ──────────────────────────────────── */
+
+/* Seznam částí stránky */
+.web-casti {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 760px) {
+  .web-casti {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.web-cast {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0.6rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+@media (hover: hover) {
+  .web-cast:hover {
+    border-color: var(--sage-cta);
+  }
+}
+
+.web-cast img,
+.web-cast-text {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.web-cast-text {
+  display: grid;
+  place-items: center;
+  background: var(--shell);
+  color: var(--sage-deep);
+  font-family: var(--font-display), serif;
+  font-size: 1.5rem;
+}
+
+.web-cast > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.web-cast small {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+/* Formulář jedné části */
+.web-formular {
+  max-width: 760px;
+}
+
+.web-pole-hlava {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.web-pole label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.admin .web-pole textarea {
+  min-height: 0;
+  field-sizing: content;
+}
+
+.admin .web-pole [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.web-en {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.25rem 0 0.4rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--stone-pale);
+}
+
+.web-chyba {
+  font-size: 0.82rem;
+  color: var(--danger);
+}
+
+/* Fotky */
+.web-mrizka {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.web-mrizka-mala {
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  margin-top: 0.8rem;
+}
+
+.web-fotka {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+  text-align: left;
+}
+
+.web-fotka img,
+.web-vyrez img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: var(--shell);
+}
+
+.web-fotka img,
+.web-vyrez-web img {
+  object-fit: cover;
+}
+
+.web-vyrez-web {
+  display: grid;
+  gap: 0.8rem;
+}
+
+/* Úzký výřez (Úvod na mobilu) by okno zbytečně natáhl. */
+.web-vyrez .web-vyrez-web img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 11rem;
+}
+
+.web-fotka:focus-visible,
+.web-vyrez-cela:focus-visible {
+  outline: 3px solid var(--gilt);
+  outline-offset: 2px;
+}
+
+.web-fotka .badge {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  background: var(--cream);
+}
+
+.web-fotka-popis {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.web-vyrez {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.web-vyrez .field-hint {
+  margin-top: 0.35rem;
+}
+
+.web-vyrez-cela {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.web-vyrez .web-vyrez-cela img {
+  width: auto;
+  max-width: 100%;
+  max-height: 45vh;
+  /* Než se fotka načte, nemá rozměr a okno by poskočilo. */
+  min-width: 7rem;
+  min-height: 9rem;
+}
+
+.web-vyrez-cela i {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 1px var(--ink);
+  pointer-events: none;
+}
+
+.web-fotka-akce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+/* Ukázka výsledku hledání */
+.web-google {
+  display: grid;
+  gap: 0.2rem;
+  font-family: Arial, sans-serif;
+  line-height: 1.4;
+}
+
+.web-google span {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.web-google strong {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #1a0dab;
+}
+
+.web-google p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* Otevírací doba */
+.web-hodiny {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.web-den {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 2.6rem;
+}
+
+.web-den-cas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin .web-den-cas input {
+  width: auto;
+  flex: 0 1 7.5rem;
+  padding-inline: 0.45rem;
+}
+
+/* Na telefonu by ikona hodin zakryla minuty; výběr času se otevře ťuknutím. */
+@media (max-width: 520px) {
+  .admin .web-den-cas input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+}
+
+/* Lišta s nezveřejněnými změnami: drží dole, na mobilu nad záložkami. */
+.web-lista {
+  position: sticky;
+  bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  z-index: 19;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1.5rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--cream);
+  border: 1px solid var(--gilt);
+  border-radius: 3px;
+  box-shadow: 0 6px 24px rgba(26, 24, 20, 0.18);
+  font-size: 0.88rem;
+}
+
+@media (min-width: 900px) {
+  .web-lista {
+    bottom: 1rem;
+  }
+}
+
+/* Okna */
+.okno {
+  width: min(44rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.okno::backdrop {
+  background: rgba(26, 24, 20, 0.5);
+}
+
+.okno-uzke {
+  width: min(30rem, calc(100vw - 1.5rem));
+}
+
+.okno-obsah {
+  padding: 0 1.1rem 1.1rem;
+}
+
+.okno .notice {
+  margin: 0.9rem 0 0;
+}
+
+.okno-hlava {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 -1.1rem 0.9rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.okno-hlava h2 {
+  margin-right: auto;
+}
+
+.okno-zavrit {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 4px;
+}
+
+.okno-zavrit svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Náhled webu přes celou obrazovku */
+.okno-cele {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.okno-cele .okno-obsah {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: env(safe-area-inset-top, 0px) 0 0;
+}
+
+.okno-cele .okno-hlava {
+  margin: 0;
+}
+
+.web-nahled-pozor {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  color: var(--danger);
+  background: var(--cream);
+}
+
+.web-ram {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--shell);
+}
+
+.web-ram.je-mobil {
+  width: 390px;
+  margin: 0 auto;
+  border-inline: 1px solid var(--line);
+}
+
+@media (max-width: 899px) {
+  .web-jen-siroko {
+    display: none;
+  }
+}

@@ -3,7 +3,9 @@
  * Slovníky (cs/en) z nich čerpají, ať telefon/e-mail/URL nedrží na dvou místech.
  */
 export const SITE = {
-  url: "https://kvetinynadmuseem.cz",
+  // S www: adresa bez něj sem jen přesměrovává. Canonical, sitemap i data pro
+  // Google musí ukazovat na stejnou adresu, na které web opravdu běží.
+  url: "https://www.kvetinynadmuseem.cz",
   ogImage: "/images/og.jpg",
 
   phone: "+420 770 401 834",
